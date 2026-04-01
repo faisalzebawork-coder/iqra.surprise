@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQRA - The Wait is OVER! 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* Floating hearts */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fee, transparent),
+                radial-gradient(2px 2px at 40px 70px, pink, transparent),
+                radial-gradient(1px 1px at 90px 40px, #fee, transparent),
+                radial-gradient(1px 1px at 130px 80px, pink, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: float 20s infinite linear;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(360deg); }
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            animation: bounceIn 1s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .name-highlight {
+            font-size: 4em;
+            background: linear-gradient(45deg, #ff1744, #ff6b6b, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            animation: nameGlow 2s infinite alternate;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes nameGlow {
+            from { filter: drop-shadow(0 0 10px #ff6b6b); }
+            to { filter: drop-shadow(0 0 20px #ff9ff3); }
+        }
+        
+        .countdown {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .funny-messages {
+            margin: 40px 0;
+        }
+        
+        .message {
+            font-size: 1.3em;
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s forwards;
+        }
+        
+        .message:nth-child(1) { animation-delay: 0.2s; }
+        .message:nth-child(2) { animation-delay: 0.4s; }
+        .message:nth-child(3) { animation-delay: 0.6s; }
+        .message:nth-child(4) { animation-delay: 0.8s; }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .heart {
+            font-size: 2em;
+            color: #ff6b6b;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .final-message {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2em;
+            font-weight: 700;
+            margin: 40px 0;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255,107,107,0.5); }
+            to { text-shadow: 0 0 20px rgba(78,205,196,0.8); }
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255,107,107,0.3);
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,107,107,0.4);
+        }
+        
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        @media (max-width: 768px) {
+            .name-highlight { font-size: 2.5em; }
+            h1 { font-size: 2em; }
+            .final-message { font-size: 1.5em; }
+            .message { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="confetti" id="confetti"></div>
+    
+    <div class="container">
+        <h1>⏰ WAIT OVER! ⏰</h1>
+        <span class="name-highlight">IQRA</span>
+        <div class="countdown">No more waiting... it's time! 🥳</div>
+        
+        <div class="funny-messages">
+            <div class="message">💔 I made YOU wait... (sorry Iqra! 😅)</div>
+            <div class="message">😂 But now I'm ready to be YOURS </div>
+            <div class="message">🤪 No more "waits" - only dates with IQRA! 🍕🎮💃</div>
+            <div class="message heart">❤️ READY TO BE TOGETHER AGAIN IQRA? ❤️</div>
+        </div>
+        
+        <div class="final-message">
+            YES IQRA! Let's do this! 🚀💕
+        </div>
+        
+        <button class="btn" onclick="showConfetti()">YAY IQRA! Let's chat! 💬</button>
+        <button class="btn" onclick="playSound()">🎵 Play Love Song for IQRA</button>
+    </div>
+
+    <script>
+        // Confetti explosion
+        function showConfetti() {
+            const confetti = document.getElementById('confetti');
+            for(let i = 0; i < 150; i++) {  // More confetti for IQRA!
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.width = '10px';
+                conf.style.height = '10px';
+                conf.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+                conf.style.borderRadius = '50%';
+                conf.style.pointerEvents = 'none';
+                conf.style.zIndex = '1000';
+                conf.style.animation = `fall ${Math.random()*3 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+                
+                setTimeout(() => conf.remove(), 5000);
+            }
+            
+            // Add custom style for falling animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(100vh) rotate(720deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Special message
+            setTimeout(() => {
+                alert('🎉 IQRA! This is for YOU! Text me right now! 😍💕');
+            }, 1000);
+        }
+        
+        // Funny sound effect
+        function playSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 1);
+            
+            alert('🎶 Imagine our favorite love song playing for IQRA... Now text me! 😍💖');
+        }
+        
+        // Auto-play confetti after 3 seconds
+        setTimeout(() => {
+            showConfetti();
+        }, 3000);
+        
+        // Welcome message
+        setTimeout(() => {
+            console.log('🌟 Special message for IQRA! 🌟');
+        }, 100);
+    </script>
+</body>
+</html>
